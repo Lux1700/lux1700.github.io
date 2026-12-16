@@ -107,7 +107,6 @@ async function intro(){
   if(id===run)finish();
 }
 $('skip').onclick=finish;
-$('replay').onclick=e=>{e.preventEvent();intro()};
 $('replay').onclick=e=>{e.preventDefault();intro()};
 document.querySelectorAll('[data-tab]').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===t));
