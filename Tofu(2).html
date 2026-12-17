@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tofu</title>
+<meta name="claude:search" content="Tofu is an anime diary and blog in a 90s VHS style, similar to Letterboxd for anime. Pick a tape, rate it, write a review and keep a personal watch log. It has a letterboxed sunset scene and invented titles.">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9d9e8;--card:#fff6ee;--ink:#1d1238;--hot:#c2286a;--sea:#12706f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1035;--card:#2a1c50;--ink:#f7e9ff;--hot:#ff6fa8;--sea:#63e0d3}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1035;--card:#2a1c50;--ink:#f7e9ff;--hot:#ff6fa8;--sea:#63e0d3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 DotGothic16,monospace}
+main{max-width:900px;margin:auto;padding:16px}
+h1,h2{font-family:'Dela Gothic One',Impact,sans-serif;font-weight:400;line-height:1.1}
+.scene{background:#000;padding:28px 0;position:relative}
+.sky{height:300px;position:relative;overflow:hidden;background:linear-gradient(#35216b 0 30%,#8a3d8f 30% 50%,#e4577e 50% 68%,#ff9a6b 68% 82%,#ffd27d 82%)}
+.sun{position:absolute;width:130px;height:130px;border-radius:50%;background:#fff1b8;right:14%;bottom:40px;box-shadow:0 0 0 14px #fff1b833}
+.city{position:absolute;bottom:0;left:0;right:0;height:110px;background:#140b2b;clip-path:polygon(0 50%,8% 50%,8% 25%,15% 25%,15% 60%,24% 60%,24% 10%,29% 10%,29% 55%,42% 55%,42% 70%,55% 70%,55% 35%,63% 35%,63% 65%,78% 65%,78% 20%,86% 20%,86% 55%,100% 45%,100% 100%,0 100%)}
+.wire{position:absolute;left:-5%;width:110%;height:2px;background:#140b2b;top:62px;transform:rotate(4deg)}
+.wire+.wire{top:90px;transform:rotate(2deg)}
+h1{margin:0;font-size:clamp(2.2rem,8vw,4.6rem);color:#fff;text-shadow:4px 4px 0 #140b2b,-2px 0 #3ee6e0}
+.head{position:absolute;top:44px;left:20px;right:12px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#vinyl{width:92px;height:92px;border-radius:50%;padding:0;border:3px solid #fff;color:#140b2b;box-shadow:4px 4px 0 #140b2b;background:radial-gradient(circle,#ffe94a 0 17px,transparent 18px),conic-gradient(#140b2b 0 40deg,#55447f 60deg,#140b2b 80deg 220deg,#55447f 240deg,#140b2b 260deg)}
+#vinyl.on{animation:spin 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#vinyl.on{animation:none}}
+.sub{position:absolute;bottom:40px;left:8px;right:8px;text-align:center;color:#ffe94a;text-shadow:2px 2px 0 #000,-1px -1px 0 #000}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--ink);padding:6px 10px;max-width:100%}
+button{cursor:pointer;box-shadow:3px 3px 0 var(--sea)}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.tape{padding:0;text-align:left;display:flex;flex-direction:column}
+.art{height:170px;display:flex;align-items:flex-end;padding:8px;color:#fff;font:1.15rem/1.15 'Dela Gothic One',sans-serif;text-shadow:2px 2px 0 #140b2b}
+.tape small{padding:6px 8px}
+.tape[aria-pressed=true]{box-shadow:6px 6px 0 var(--hot)}
+form{display:grid;gap:10px;background:var(--card);border:3px solid var(--ink);padding:16px;margin-top:24px}
+textarea{min-height:90px}
+.entry{border-left:8px solid var(--hot);background:var(--card);padding:10px 14px;margin:12px 0;overflow-wrap:anywhere}
+.entry p{margin:4px 0;white-space:pre-wrap}
+.stars{color:var(--hot);font-size:1.2rem}
+html,body,body *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg transform='rotate(-12 16 16)' fill='%23d61f5c' stroke='%23fff' stroke-width='1'%3E%3Cpath d='M2 15Q9 5 16 11Q23 5 30 15Q23 13 16 16Q9 13 2 15Z'/%3E%3Cpath d='M3 17Q10 17 16 19Q22 17 29 17Q23 28 16 27Q9 28 3 17Z'/%3E%3C/g%3E%3C/svg%3E") 16 16,auto}
+.waves{height:120px;margin-top:40px;position:relative;overflow:hidden}
+.waves i{position:absolute;left:-160px;right:0;bottom:0;height:90px;background:var(--sea);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='90'%3E%3Cpath d='M0 30Q40 0 80 30T160 30V90H0Z'/%3E%3C/svg%3E") repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='90'%3E%3Cpath d='M0 30Q40 0 80 30T160 30V90H0Z'/%3E%3C/svg%3E") repeat-x;animation:roll 6s linear infinite}
+.waves i+i{height:65px;background:var(--hot);opacity:.7;animation-duration:4s}
+@keyframes roll{to{transform:translateX(160px)}}
+</style>
+</head>
+<body>
+<main>
+<header class="scene">
+ <div class="sky"><div class="sun"></div><div class="wire"></div><div class="wire"></div><div class="city"></div></div>
+ <div class="head"><h1>Tofu</h1><button type="button" id="vinyl" aria-label="Background music" aria-pressed="false">▶</button></div>
+ <div class="sub">“Just one more episode before the last train…”</div>
+</header>
+<h2>Tonight’s shelf</h2>
+<p>Pick a tape to log it, or add your own title below.</p>
+<div class="shelf" id="shelf"></div>
+<p><label>Cover art: pick a tape, then choose your own image <input type="file" id="cover" accept="image/*"></label> <span id="cmsg" role="status"></span></p>
+<form id="f">
+ <label>Title <input id="title" required placeholder="What did you watch?"></label>
+ <label>Rating <select id="rate"><option value="5">★★★★★</option><option value="4" selected>★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label>
+ <textarea id="text" aria-label="Your blog entry" placeholder="Dear diary, that ending theme…"></textarea>
+ <button>Save to diary</button>
+ <span id="msg" role="status"></span>
+</form>
+<h2>Your diary</h2>
+<div id="log"></div>
+</main>
+<div class="waves" aria-hidden="true"><i></i><i></i></div>
+<script>
+const tapes=[
+["Cowboy Bebop","1998, space western","#141414,#d98a1f"],
+["Detective Conan","1996, mystery","#14306b,#d9363e"],
+["Neon Genesis Evangelion","1995, mecha drama","#3b1a63,#5fbf4a"],
+["Sailor Moon","1992, magical girls","#3a3f9e,#ff8fc7"],
+["Trigun","1998, desert western","#8c1f1f,#f2b33b"],
+["Yu Yu Hakusho","1992, supernatural action","#12553f,#5bc8d9"],
+["Rurouni Kenshin","1996, samurai","#6b1735,#f09a7a"],
+["Slam Dunk","1993, sports","#7a1d14,#ef7b2d"],
+["Cardcaptor Sakura","1998, magical adventure","#8a3d8f,#ffb3c7"],
+["Initial D","1998, street racing","#1b2440,#8fa3b8"],
+["Outlaw Star","1998, space adventure","#0f3b66,#e4577e"],
+["Comet Courier","1994, space delivery","#2b2a7c,#e4577e"],
+["Rainy Platform 9","1997, slow romance","#0f5e74,#7ec8c0"],
+["Iron Petal","1995, mecha drama","#8c1f45,#ff9a6b"],
+["Ghost Arcade","1998, urban mystery","#25104a,#2fb8a8"],
+["Summer of Cicadas","1993, coming of age","#1f6b45,#e8b93f"],
+["Moon Witch Diner","1996, cozy magic","#4b2a85,#f28ac0"],
+["Neon Ronin 2099","1999, cyberpunk","#120f3d,#d9328a"],
+["Paper Crane Club","1995, school life","#a63d5c,#f4b183"],
+["Starfall Academy","1997, magical girls","#5b3fb0,#ff8fc7"],
+["Dragon Noodle Shop","1992, food comedy","#9c2f1f,#f2a93b"],
+["Velocity Kid","1998, street racing","#10355e,#ef5b3f"],
+["The Last Lighthouse","1994, quiet fantasy","#163a4f,#8fb8a0"],
+["Android Lullaby","1996, sci-fi drama","#2d2f5c,#62c6d9"],
+["Fox Shrine Days","1999, folklore","#7a2417,#e98a4a"],
+["Orbit Detective","1993, space noir","#0e0e2c,#6a5acd"],
+["Snowbound Sword","1995, samurai epic","#274472,#b7d3e8"]];
+const $=id=>document.getElementById(id);
+const blurbs=["Bounty hunters drift through the solar system, chasing money and dodging their pasts.","A teen detective shrunk to a child's body keeps solving cases in secret.","Reluctant young pilots face giant invaders and their own fears.","A clumsy schoolgirl finds she is a guardian with a moonlit destiny.","A goofy gunman with a huge bounty tries hard not to hurt anyone.","A delinquent returns from death to work as a spirit detective.","A wandering swordsman who swore off killing looks for a quiet life.","A hotheaded newcomer joins the basketball team to impress a girl.","A girl opens a strange book and has to recapture the magic she released.","A tofu delivery driver turns out to be a mountain road prodigy.","A scrappy crew with a remarkable ship hunts for a legendary treasure.","A rookie courier hauls a parcel nobody will sign for across the outer planets.","Two strangers share one umbrella and miss the same train all season.","A mechanic's daughter inherits a rusting war machine that still remembers.","High scores in a shuttered arcade keep updating after closing time.","Three friends spend their last village summer looking for a buried radio.","A young witch runs an all-night diner where regulars pay in secrets.","A masterless android swordsman guards a city that wants him scrapped.","A folding club tries to make a thousand cranes before graduation.","Five students learn their exam scores power the night sky.","A retired dragon opens a ramen counter and struggles with health inspectors.","A delivery boy races the mountain pass to save his family garage.","A keeper tends a light for ships that stopped coming years ago.","A household android relearns the song her owner used to hum.","A city girl is put in charge of a shrine and its very rude fox.","A tired detective takes a missing moon case.","A swordswoman crosses the winter provinces to return a blade."];
+tapes.forEach(([n,d,c],i)=>{
+ const b=document.createElement('button');b.className='tape';b.setAttribute('aria-pressed','false');
+ b.innerHTML=`<span class="art" style="background:radial-gradient(circle at 70% 30%,#fff3c4 0 22px,transparent 23px),linear-gradient(160deg,${c})">${n}</span><small>${d}<br><br>${blurbs[i]||''}</small>`;
+ b.onclick=()=>{document.querySelectorAll('.tape').forEach(x=>x.setAttribute('aria-pressed',x===b));$('title').value=n};
+ $('shelf').append(b)});
+let covers={};
+try{covers=JSON.parse(localStorage.getItem('tofu-art'))||{}}catch(e){}
+const buttons=[...document.querySelectorAll('.tape')];
+function paint(i){const a=buttons[i].querySelector('.art');a.style.background=`center/cover url(${covers[tapes[i][0]]})`}
+tapes.forEach((t,i)=>{if(covers[t[0]])paint(i)});
+$('cover').onchange=ev=>{
+ const file=ev.target.files[0],i=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true');
+ ev.target.value='';
+ if(!file)return;
+ if(i<0){$('cmsg').textContent='Pick a tape first, then choose the image.';return}
+ const img=new Image();
+ img.onload=()=>{
+  const c=document.createElement('canvas'),s=Math.min(1,360/img.width);
+  c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  covers[tapes[i][0]]=c.toDataURL('image/jpeg',.8);paint(i);
+  try{localStorage.setItem('tofu-art',JSON.stringify(covers));$('cmsg').textContent='Cover saved.'}catch(e){$('cmsg').textContent='Cover added for this visit only; storage is full or blocked.'}
+  URL.revokeObjectURL(img.src)};
+ img.onerror=()=>{$('cmsg').textContent='That file could not be read as an image.'};
+ img.src=URL.createObjectURL(file)};
+let audio,timer,step=0;
+const chords=[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]];
+function note(m,at,len,vol,type){
+ const o=audio.createOscillator(),g=audio.createGain();
+ o.type=type;o.frequency.value=440*2**((m-69)/12);
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.03);g.gain.exponentialRampToValueAtTime(.001,at+len);
+ o.connect(g).connect(audio.destination);o.start(at);o.stop(at+len)}
+function bar(){
+ const c=chords[step++%4],t=audio.currentTime+.05;
+ c.forEach(m=>note(m,t,3,.035,'triangle'));
+ note(c[0]-12,t,1.5,.08,'sine');
+ [2,3,1,2].forEach((n,i)=>note(c[n]+12,t+.4+i*.65,.6,.03,'sine'))}
+$('vinyl').onclick=()=>{
+ const b=$('vinyl'),on=!b.classList.contains('on');
+ if(on){audio=new (window.AudioContext||window.webkitAudioContext)();bar();timer=setInterval(bar,3200)}
+ else{clearInterval(timer);audio.close()}
+ b.classList.toggle('on',on);b.textContent=on?'❚❚':'▶';b.setAttribute('aria-pressed',on)};
+let log=[];
+try{const s=JSON.parse(localStorage.getItem('rewind'));if(Array.isArray(s))log=s}catch(e){}
+function save(){try{localStorage.setItem('rewind',JSON.stringify(log));return true}catch(e){return false}}
+function draw(){
+ $('log').replaceChildren();
+ if(!log.length){$('log').textContent='No entries yet. Your first tape is waiting.';return}
+ log.forEach((e,i)=>{
+  const a=document.createElement('article');a.className='entry';
+  const add=(t,v,c)=>{const el=document.createElement(t);el.textContent=v;if(c)el.className=c;a.append(el);return el};
+  add('strong',e.title);add('div','★'.repeat(e.rate),'stars');add('small',e.date);add('p',e.text);
+  add('button','Delete').onclick=ev=>{const b=ev.target;if(b.textContent==='Delete'){b.textContent='Tap again to delete';return}log.splice(i,1);save();draw()};
+  $('log').append(a)})
+}
+$('f').onsubmit=ev=>{
+ ev.preventDefault();
+ const title=$('title').value.trim();if(!title)return;
+ log.unshift({title,rate:+$('rate').value,text:$('text').value,date:new Date().toLocaleDateString()});
+ $('msg').textContent=save()?'Saved to diary.':'Saved for this visit only; your browser blocked storage.';
+ $('f').reset();draw()};
+draw();
+</script>
+</body>
+</html>
